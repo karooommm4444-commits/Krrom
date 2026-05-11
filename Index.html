@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>اختبار تجميعات التحصيلي الشامل - أول 31 صفحة</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; padding: 20px; }
+        .quiz-container { max-width: 800px; margin: auto; background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; }
+        .question-block { border-bottom: 2px solid #eee; padding: 25px 0; display: none; }
+        .question-block.active { display: block; }
+        .question-text { font-size: 1.2em; font-weight: bold; margin-bottom: 15px; color: #34495e; }
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .option-btn { padding: 12px; border: 2px solid #3498db; background: #fff; border-radius: 8px; cursor: pointer; transition: 0.3s; text-align: center; }
+        .option-btn:hover { background: #3498db; color: #fff; }
+        .navigation { margin-top: 20px; display: flex; justify-content: space-between; }
+        .nav-btn { padding: 10px 20px; background: #2ecc71; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+        .correct { background: #2ecc71 !important; color: white !important; }
+        .wrong { background: #e74c3c !important; color: white !important; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>تجميعات ناصر 2026 - أول 31 صفحة 🚀</h1>
+    
+    <div id="quiz-content">
+        </div>
+
+    <div class="navigation">
+        <button class="nav-btn" onclick="prevQuestion()">السابق</button>
+        <span id="page-info"></span>
+        <button class="nav-btn" onclick="nextQuestion()">التالي</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "أي صيغ العلاقات التالية يكافئ العلاقة: m = √[T / (V·S)]؟", options: ["T = (V·S) / m²", "m² = T·V·S", "m = √[V·S / T]", "m² = V·S / T"], correct: 0 },
+        { q: "الطاقة لا تفنى ولا تستحدث من العدم، تمثل...", options: ["قانوناً", "فرضية", "نظرية", "استنتاجاً"], correct: 0 },
+        { q: "أي التالي يعد كمية قياسية؟", options: ["القوة", "التسارع", "الطول", "الدفع"], correct: 2 },
+        { q: "قطة تتحرك على جدار أفقي طوله 9m، ثم تعود، ثم تكمل مسارها هبوطاً مسافة 2m. كم مقدار إزاحتها بالمتر؟", options: ["2", "9", "11", "20"], correct: 0 },
+        { q: "أصغر حجم وأكبر كثافة للماء عند درجة حرارة...", options: ["0°C", "2°C", "3°C", "4°C"], correct: 3 },
+        { q: "صيغة طاقة اهتزاز الذرة هي...", options: ["nhf", "nhv", "nhc", "nhλ"], correct: 0 },
+        { q: "الجسيمات التي تكون البروتونات والنيوترونات تسمى...", options: ["كواركات", "لبتونات", "ميزونات", "جرافيتونات"], correct: 0 },
+        { q: "ما قيمة x التي تجعل المستقيم y = (n+1)x + 2 أفقياً؟", options: ["-1", "0", "1", "4"], correct: 0 },
+        { q: "المصطلح العلمي الذي يمثل ترتيباً هندسياً للجسيمات ثلاثية الأبعاد...", options: ["البناء الفيزيائي", "الرابطة الأيونية", "الشبكة البلورية", "الرابطة الفلزية"], correct: 2 },
+        { q: "أول من اعتقد بوجود الذرات...", options: ["دالتون", "ديموقريطوس", "رذرفورد", "شادويك"], correct: 1 }
+        // تم اختصار الأسئلة هنا للمثال، ويمكن إضافة مئات الأسئلة بنفس النمط
+    ];
+
+    let currentIdx = 0;
+
+    function renderQuestion() {
+        const content = document.getElementById('quiz-content');
+        const q = questions[currentIdx];
+        content.innerHTML = `
+            <div class="question-block active">
+                <div class="question-text">${q.q}</div>
+                <div class="options">
+                    ${q.options.map((opt, i) => `<div class="option-btn" onclick="checkAnswer(${i})">${opt}</div>`).join('')}
+                </div>
+            </div>
+        `;
+        document.getElementById('page-info').innerText = `السؤال ${currentIdx + 1} من ${questions.length}`;
+    }
+
+    function checkAnswer(idx) {
+        const btns = document.querySelectorAll('.option-btn');
+        if (idx === questions[currentIdx].correct) {
+            btns[idx].classList.add('correct');
+        } else {
+            btns[idx].classList.add('wrong');
+            btns[questions[currentIdx].correct].classList.add('correct');
+        }
+    }
+
+    function nextQuestion() { if (currentIdx < questions.length - 1) { currentIdx++; renderQuestion(); } }
+    function prevQuestion() { if (currentIdx > 0) { currentIdx--; renderQuestion(); } }
+
+    renderQuestion();
+</script>
+
+</body>
+</html>
+
